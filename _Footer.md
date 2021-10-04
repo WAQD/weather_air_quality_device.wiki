@@ -1,0 +1,1 @@
+Copyright (c) 2021 Péter Gosztolya and contributors.
