@@ -16,7 +16,7 @@
 
 #### Wiring diagram
 
-# <img src="https://www.element14.com/community/servlet/JiveServlet/downloadImage/2-130408-208876/j8header-large.png" width="400">
+# <img src="https://linuxhint.com/wp-content/uploads/2022/02/image6-34.png" width="400">
 
 
 ##### Wiring tables:
