@@ -14,23 +14,29 @@
 * USB-C power adapter (at least 15W)
 * SmartiPi Touch 2 chassis
 
-#### Wiring diagram
+#### Pinout for Raspberry Pi 2+
 
 # <img src="https://linuxhint.com/wp-content/uploads/2022/02/image6-34.png" width="400">
 
 
-##### Wiring tables:
+##### Wiring tables for all supported sensors
 
 * HC-SR501 PIR motion sensor
+  * Description: https://lastminuteengineers.com/pir-sensor-arduino-tutorial
   * VCC - pin 2 (5V)
   * OUT - pin (GPIO 23) - arbitrary
   * GND - pin 6
 
+# <img src="https://lastminuteengineers.b-cdn.net/wp-content/uploads/arduino/Passive-Infrared-PIR-Sensor-Pinout-Diagram.png" width="300">
+
 * DHT22 (AM2302)
+  * Description: https://lastminuteengineers.com/dht11-dht22-arduino-tutorial/
   * VCC - pin 1 (3.3V) or pin 2 (5V)
   * DATA on pin 8 - arbitrary
   * not connected
   * GND
+
+# <img src="https://lastminuteengineers.b-cdn.net/wp-content/uploads/arduino/DHT11-DHT22-AM2302-Temperature-Humidity-Sensor-Pinout.png" width="400">
 
 * CCS811
   * VCC - pin 1 (3.3V) or pin 2 (5V)
@@ -41,6 +47,8 @@
   * Wake - GND
   * RST - Reset - unused
   * INT - Interrupt, when new reading is available  - unused
+
+# <img src="https://components101.com/sites/default/files/component_pin/CJMCU-811V1-Module-Pinout.jpg" width="400">
 
 * MH-Z19
   * 4 Pin side
@@ -55,13 +63,18 @@
     * UASRT TX - GPIO 15 (RX)
     * Vo - unused
 
+# <img src="https://user-images.githubusercontent.com/43680650/200188385-e6a683f0-efc2-4b99-92d4-fa4252bd2404.png" width="300">
+
 * BMP-280 and BME-280
+  * Description: https://lastminuteengineers.com/bme280-arduino-tutorial/
   * VCC - pin 1 (3.3V)
   * GND
   * SCL - GPIO 3 (0x76)
   * SDA - GPIO 2
   * CSB - I2C or SPI mode selection - unconnected (I2C)
   * SDC - Serial data out/ I2C address selection (Alt. address (0x77) when connected to 3.3V) - unconnected
+
+# <img src="https://lastminuteengineers.b-cdn.net/wp-content/uploads/arduino/BME280-Pinout-Temperature-Humidity-Barometric-Pressure-Sensor.png" width="300">
 
 * BH1750
   * VCC - pin 1 (3.3V)
