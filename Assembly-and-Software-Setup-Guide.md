@@ -2,6 +2,10 @@
 
 ### Example guide for recommended variant
 
+
+# <img src="https://github.com/goszpeti/WeatherAirQualityDevice/raw/master/doc/images/waqd_station.jpg" width="400">
+
+
 #### Parts list
 
 * Raspberry Pi 4 B 2GB
