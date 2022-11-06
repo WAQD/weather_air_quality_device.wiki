@@ -14,6 +14,14 @@
 * USB-C power adapter (at least 15W)
 * SmartiPi Touch 2 chassis
 
+Optional components:
+* You can use any Raspberry Pi 2+ or CM-Module 4 with a base plate
+* Passive speaker for audio
+* Case for sensors
+  * either 3D-print from own design - See .stl-s in https://github.com/goszpeti/WeatherAirQualityDevice/tree/master/src/assets
+  * techno-line TX Cover
+* Instead of SmartiPi chassis: Raspberry Pi 3 or 4 dedicated case (Warning: these are not tiltable and can look bad!) 
+
 #### Pinout for Raspberry Pi 2+
 
 # <img src="https://linuxhint.com/wp-content/uploads/2022/02/image6-34.png" width="400">
@@ -29,28 +37,7 @@
 
 # <img src="https://lastminuteengineers.b-cdn.net/wp-content/uploads/arduino/Passive-Infrared-PIR-Sensor-Pinout-Diagram.png" width="300">
 
-* DHT22 (AM2302)
-  * Description: https://lastminuteengineers.com/dht11-dht22-arduino-tutorial/
-  * VCC - pin 1 (3.3V) or pin 2 (5V)
-  * DATA on pin 8 - arbitrary
-  * not connected
-  * GND
-
-# <img src="https://lastminuteengineers.b-cdn.net/wp-content/uploads/arduino/DHT11-DHT22-AM2302-Temperature-Humidity-Sensor-Pinout.png" width="400">
-
-* CCS811
-  * VCC - pin 1 (3.3V) or pin 2 (5V)
-  * 3v3 out - unused
-  * GND
-  * SDA - GPIO 2 (0x5a or 0x5b)
-  * SCL - GPIO 3
-  * Wake - GND
-  * RST - Reset - unused
-  * INT - Interrupt, when new reading is available  - unused
-
-# <img src="https://components101.com/sites/default/files/component_pin/CJMCU-811V1-Module-Pinout.jpg" width="400">
-
-* MH-Z19
+* MH-Z19 CO2 sensor
   * 4 Pin side
     * VCC - pin 2 (5V)
     * GND
@@ -65,7 +52,7 @@
 
 # <img src="https://user-images.githubusercontent.com/43680650/200188385-e6a683f0-efc2-4b99-92d4-fa4252bd2404.png" width="300">
 
-* BMP-280 and BME-280
+* BMP-280 (temperature and pressure) and BME-280 (temperature, pressure and humidity)
   * Description: https://lastminuteengineers.com/bme280-arduino-tutorial/
   * VCC - pin 1 (3.3V)
   * GND
@@ -76,14 +63,38 @@
 
 # <img src="https://lastminuteengineers.b-cdn.net/wp-content/uploads/arduino/BME280-Pinout-Temperature-Humidity-Barometric-Pressure-Sensor.png" width="300">
 
-* BH1750
+* DHT22 (AM2302) temperature and humidity sensor
+  * Description: https://lastminuteengineers.com/dht11-dht22-arduino-tutorial/
+  * VCC - pin 1 (3.3V) or pin 2 (5V)
+  * DATA on pin 8 - arbitrary
+  * not connected
+  * GND
+
+# <img src="https://lastminuteengineers.b-cdn.net/wp-content/uploads/arduino/DHT11-DHT22-AM2302-Temperature-Humidity-Sensor-Pinout.png" width="400">
+
+* CCS811 TVOC Sensor
+  * VCC - pin 1 (3.3V) or pin 2 (5V)
+  * 3v3 out - unused
+  * GND
+  * SDA - GPIO 2 (0x5a or 0x5b)
+  * SCL - GPIO 3
+  * Wake - GND
+  * RST - Reset - unused
+  * INT - Interrupt, when new reading is available  - unused
+
+# <img src="https://components101.com/sites/default/files/component_pin/CJMCU-811V1-Module-Pinout.jpg" width="400">
+
+
+* BH1750 light sensor (WIP)
+  * Currently not fully supported!
   * VCC - pin 1 (3.3V)
   * GND
   * SCL - GPIO 3 (0x23)
   * SDA - GPIO 2
   * ADDR - Alt. address (0x5c)
 
-* GP2Y1010AU0F
+* GP2Y1010AU0F dust density sensor (WIP)
+  * Currently not fully supported!
   * via ADC (TODO)
 
 
