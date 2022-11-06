@@ -132,70 +132,15 @@ Needed tools:
 
 * Taskbar Menu -> Preferences -> Raspberry Pi Configuration -> Localisation -> Set Keyboard -> Layout
 
-#### Set up a Remote Connection
-
-On the Raspberry:
-* Get IP from Raspberry while hovering over the WiFi tray icon
-* Enable VNC in Configuration:
-  * Taskbar Menu -> Preferences -> Raspberry Pi Configuration -> Interfaces -> Enable VNC -> Exit and reboot
-
-On your PC:
-* Install VNC Viewer (https://www.realvnc.com/en/connect/download/viewer/)
-* New connection -> Host Name: IP User: pi Password: raspberry (default)
-
-
-#### Enable required connections (now included in installer)
-
-* Got to Taskbar Menu -> Preferences -> Raspberry Pi Configuration -> Interfaces
-* Enable I2C, SPI and Serial Port -> disable serial console!
-* Exit and reboot
-
 #### Rotate touchscreen (if needed for case)
 
 https://www.instructables.com/id/Rotate-Raspberry-Pi-Display-and-Touchscreen/
 
-#### Install supported languages (now included in installer)
-
-* Start a terminal (ctrl + alt + t)
-* Enter command the following commands: 
-    sudo dpkg-reconfigure locales
-
-#### Disable auto display shutdown (now included in installer)
-
-    sudo apt install xscreensaver
-
-and disable in settings (TODO)
-
-    @xscreensaver -no-splash
-
-### Hide mouse cursor (now included in installer)
-
-edit this file:
-  /usr/share/lightdm/lightdm.conf.d/01_debian.conf
-
-...below are the contents of the '01_debian.conf' file, where I've added xserver-command=X -nocursor to the end
-
-    # Debian specific defaults
-    #
-    # - use lightdm-greeter session greeter, points to the etc-alternatives managed
-    # greeter
-    # - hide users list by default, we don't want to expose them
-    # - use Debian specific session wrapper, to gain support for
-    # /etc/X11/Xsession.d scripts
-
-    [Seat:*]
-    greeter-session=lightdm-greeter
-    greeter-hide-users=true
-    session-wrapper=/etc/X11/Xsession
-    xserver-command=X -nocursor
-
-
 #### Install WAQD
 
-WeatherAirQualityDevice
-
 * Start a terminal (ctrl + alt + t)
-* Enter command he following commands: 
+* Enter the following commands: 
+
     git clone https://github.com/goszpeti/WeatherAirQualityDevice.git
     cd ./WeatherAirQualityDevice/script/installer
     chmod +x ./start_installer.sh
@@ -205,7 +150,18 @@ From here everything should work automatically and the Raspberry will restart an
 
 #### Setup WAQD
 
-There are few settings, which are not yet available in the GUI and must be setup manually:
+There are few settings, which must be setup manually
+
+##### First login in the webapp
+
+* The webapp is always available in your local LAN from the IP address (works always) or with the hostname set up, when flashing the image (does not always work)
+* If you want the site to be available from the internet, you either need:
+  * a static IP from your ISP + set up port forwarding on your router
+  * Pay or use a free service for Dynamic DNS (see https://www.noip.com/support/knowledgebase/getting-started-with-no-ip-com/)
+  * Use a webhook based service like Dataplicity, Resin.io or PiTunnel, which offer free plans and you can access your Pi via your browser
+* To get you local IP: click on Options -> About on the station and enter the IP address in the browser
+* To get your first credentials, click on Options -> and select "Reset Server Password". Enter the credentials in the browsers.
+* You can change your name and password in the Webapp under "Settings"
 
 ##### Get OpenWeatherMap API key
 
@@ -214,13 +170,7 @@ To be able to use OpenWeatherMap for weather forecasts, you will need to registe
 * On your PC, go to https://home.openweathermap.org/users/sign_up and sign up
 * After signing in, click on "API keys"
 * On the right side, give the key a name (e.g. WAQD) and then click generate
-* You will need to enter this key into the settings
-
-* On your RPi enter the following on a terminal:
-    nano ~/.waqd/config.ini
-
-Find the following setting: "open_weather_api_key = " and paste the generated APi key.
-Save the file.
+* You will need to enter this key into the settings on the webapp
 
 ##### Set forecast location for OpenWeatherMap
 
@@ -228,18 +178,7 @@ Save the file.
 * If, there are multiple hits, select your city
 * Now, look at the URL-bar: you will need the part after the last slash: e.g. 2643743 in https://openweathermap.org/city/2643743. This is your city id.
 
-Now enter it in the config file:
-
-* On your RPi enter the following on a terminal:
-    nano ~/.waqd/config.ini
-Look for the section [Forecast].
-
-You can add multiple cities following the following scheme: ow_city_id_<number> = <CityName>,<CityID>
-
-So for your first city, this would be: ow_city_id_1 = London,2643743
-
-At last, go to the options menu in the WAQD application and press apply.
-
+Now enter it in the WebApp under "Settings" -> Locations.
 
 #### Add scheduled events
 
