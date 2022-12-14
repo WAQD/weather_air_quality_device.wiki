@@ -134,6 +134,8 @@ Needed tools:
 
 #### Rotate touchscreen (if needed for case)
 
+If Raspberry Pi 4 is used, the line dtoverlay=vc4-kms-v3d needs to be commented out, to disable the 3d acceleration, but be able to rotate even on boot.
+
 https://www.instructables.com/id/Rotate-Raspberry-Pi-Display-and-Touchscreen/
 
 #### Install WAQD
