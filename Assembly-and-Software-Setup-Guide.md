@@ -1,5 +1,7 @@
 ## Assembly
 
+Updated for version 3.X.
+
 ### Example guide for recommended variant
 
 
@@ -8,7 +10,7 @@
 
 #### Parts list
 
-* Raspberry Pi 4 B 2GB
+* Raspberry Pi 4 
 * Micro SD-Card - at least 4 GB
 * Raspberry Pi original 7" Touchscreen
 * BME280 - Temperature/Humidity/Pressure
@@ -107,7 +109,7 @@ Optional components:
 ### Flash Image to SD-Card
 
 * Download and install Raspberry Pi Imager from https://www.raspberrypi.org/software/ for your PC.
-* Start Raspberry Pi Imager and select the default Raspberry Pi OS (32bit)
+* Start Raspberry Pi Imager and select the default Raspberry Pi OS (64bit)
 * Press CTRL + SHIFT + X for advanced panel
   * Set "Enable SSH" and change the default password
   * If you want to connect via WiFi: Enable "Configure wifi" and enter your Wifi information.
@@ -117,7 +119,7 @@ Optional components:
 
 Needed tools:
 * USB keyboard
-* (optional, but more convenient) a PC connected to the same network as the weather station
+* (optional, but more convenient) a PC connected to the same network as the device
 
 
 #### First Start Wizard
@@ -161,28 +163,7 @@ There are few settings, which must be setup manually
   * a static IP from your ISP + set up port forwarding on your router
   * Pay or use a free service for Dynamic DNS (see https://www.noip.com/support/knowledgebase/getting-started-with-no-ip-com/)
   * Use a webhook based service like Dataplicity, Resin.io or PiTunnel, which offer free plans and you can access your Pi via your browser
+  * COMING SOON: Access over waqd.de
 * To get you local IP: click on Options -> About on the station and enter the IP address in the browser
 * To get your first credentials, click on Options -> and select "Reset Server Password". Enter the credentials in the browsers.
 * You can change your name and password in the Webapp under "Settings"
-
-##### Get OpenWeatherMap API key
-
-To be able to use OpenWeatherMap for weather forecasts, you will need to register (free) on their site.
-
-* On your PC, go to https://home.openweathermap.org/users/sign_up and sign up
-* After signing in, click on "API keys"
-* On the right side, give the key a name (e.g. WAQD) and then click generate
-* You will need to enter this key into the settings on the webapp
-
-##### Set forecast location for OpenWeatherMap
-
-* Go to https://openweathermap.org/ and enter your location in the search bar on the top.
-* If, there are multiple hits, select your city
-* Now, look at the URL-bar: you will need the part after the last slash: e.g. 2643743 in https://openweathermap.org/city/2643743. This is your city id.
-
-Now enter it in the WebApp under "Settings" -> Locations.
-
-#### Add scheduled events
-
-TODO
-
