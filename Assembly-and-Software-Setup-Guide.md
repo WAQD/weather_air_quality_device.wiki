@@ -41,7 +41,7 @@ Optional components:
   * OUT - pin (GPIO 23) - arbitrary
   * GND - pin 6
 
-# <img src="https://lastminuteengineers.b-cdn.net/wp-content/uploads/arduino/Passive-Infrared-PIR-Sensor-Pinout-Diagram.png" width="300">
+# <img src="https://lastminuteengineers.com/wp-content/uploads/arduino/Passive-Infrared-PIR-Sensor-Pinout-Diagram.png" width="300">
 
 * MH-Z19 CO2 sensor
   * 4 Pin side
@@ -67,7 +67,7 @@ Optional components:
   * CSB - I2C or SPI mode selection - unconnected (I2C)
   * SDC - Serial data out/ I2C address selection (Alt. address (0x77) when connected to 3.3V) - unconnected
 
-# <img src="https://lastminuteengineers.b-cdn.net/wp-content/uploads/arduino/BME280-Pinout-Temperature-Humidity-Barometric-Pressure-Sensor.png" width="300">
+# <img src="https://lastminuteengineers.com/wp-content/uploads/arduino/BME280-Pinout-Temperature-Humidity-Barometric-Pressure-Sensor.png" width="300">
 
 * DHT22 (AM2302) temperature and humidity sensor
   * Description: https://lastminuteengineers.com/dht11-dht22-arduino-tutorial/
@@ -76,7 +76,7 @@ Optional components:
   * not connected
   * GND
 
-# <img src="https://lastminuteengineers.b-cdn.net/wp-content/uploads/arduino/DHT11-DHT22-AM2302-Temperature-Humidity-Sensor-Pinout.png" width="400">
+# <img src="https://lastminuteengineers.com/wp-content/uploads/arduino/DHT11-DHT22-AM2302-Temperature-Humidity-Sensor-Pinout.png" width="400">
 
 * CCS811 TVOC Sensor
   * VCC - pin 1 (3.3V) or pin 2 (5V)
